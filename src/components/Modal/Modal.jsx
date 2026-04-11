@@ -1,10 +1,29 @@
+import React, { useState } from "react";
 import "./Modal.css";
+import Form from "../Form/Form.jsx";
 
- const Modal = () => {
+ const Modal = (props) => {
+  const { isModalOpen, selectedNote, toggleModal, editNote } = props;
+
+  const [hasCursor, setHasCursor] = useState(false);
+
+  const handleCloseModal = () => !hasCursor && toggleModal();
+  const handleMouseOverModal = () => setHasCursor(true);
+  const handleMouseOutModal = () => setHasCursor(false);
+
   return (
-    <div className="modal">
-      <div className="modal-content">
-        <div className="form-container active-form">
+    <div className={'modal ${isModalOpen ? "open-modal" : ""}'} onClick={handleCloseModal}>
+      <div className="modal-content" onMouseOver={handleMouseOverModal} onMouseOut={handleMouseOutModal}>
+        <Form selected={selectedNote} toggleModal={toggleModal} edit />
+      </div>
+    </div>
+  );
+}
+
+
+export default Modal;
+
+{/* <div className="form-container active-form">
           <form>
             <input type="text" className="note-title" placeholder="Title" />
             <input
@@ -66,10 +85,4 @@ import "./Modal.css";
               </div>
             </div>
           </form>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export default Modal;
+        </div> */}

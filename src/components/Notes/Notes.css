@@ -1,7 +1,7 @@
 /* ALL NOTES  */
 .notes {
-display: flex;
-justify-content: center;
+  display: flex;
+  justify-content: center;
 }
 
 .note {
@@ -28,6 +28,7 @@ justify-content: center;
   display: flex;
   padding: 0;
   justify-content: center;
+  visibility: hidden;
 }
 
 .note-footer .material-symbols-outlined {

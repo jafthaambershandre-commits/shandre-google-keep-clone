@@ -1,12 +1,38 @@
-const Notes = () => {
+import React, { useState } from "react";
+
+const Notes = (props) => {
+  const { toggleModal, note, setSelectedNote } = props;
+  const [isHovered, setIsHovered] = useState(false);
+
+  const noteClickHandler = () => {
+    props.toggleModal();
+    props.setSelectedNote(note);
+  };
+
+  const deleteHandler = (e) => {
+    e.stopPropagation();
+    props.deleteNote(note.id);
+  };
+
   return (
-    <div className="notes">
-      <span className="material-symbols-outlined check-circle">
-        check_circle
-      </span>
-      <div className="title">Title</div>
-      <div className="text">Text</div>
-      <div className="note-footer">
+    <div
+      className="notes"
+      id={props.id}
+      onClick={noteClickHandler}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {isHovered && (
+        <span className="material-symbols-outlined check-circle">
+          check_circle
+        </span>
+      )}
+      <div className="title">{note.title}</div>
+      <div className="text">{note.text}</div>
+      <div
+        className="note-footer"
+        style={{ visibility: isHovered ? "visible" : "hidden" }}
+      >
         <div className="tooltip">
           <span className="material-symbols-outlined hover small-icon">
             add_alert
@@ -31,7 +57,7 @@ const Notes = () => {
           </span>
           <span className="tooltip-text">Add Image</span>
         </div>
-        <div className="tooltip">
+        <div className="tooltip archive" onClick={deleteHandler}>
           <span className="material-symbols-outlined hover small-icon">
             archive
           </span>
@@ -46,6 +72,6 @@ const Notes = () => {
       </div>
     </div>
   );
-}
+};
 
 export default Notes;

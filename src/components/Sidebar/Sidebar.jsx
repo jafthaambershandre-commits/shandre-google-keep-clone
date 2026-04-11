@@ -1,9 +1,10 @@
 import "./Sidebar.css"
 
-const Sidebar = () => {
+const Sidebar = ({ activeView, setActiveView }) => {
     return (
         <div className="sidebar">
-            <div className="sidebar-item">
+            <div className={`sidebar-item ${activeView === "notes" ? "active" : ""}`}
+                onClick={() => setActiveView("notes")}>
                 <span className="material-symbols-outlined hover active">lightbulb</span>
                 <span className="sidebar-text">Notes</span>
             </div>
